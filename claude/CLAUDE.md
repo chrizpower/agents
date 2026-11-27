@@ -90,5 +90,6 @@ If additional details help the reviewer, add a short PR comment with relevant
 validation steps, results, or other necessary information. Omit routine logs
 and unrelated details.
 
+Omit agent signatures and agent co-author trailers from commit messages.
 Use `Created by an 🤖.` as the only signature in PR descriptions and
 `Comment by an 🤖.` as the only signature in PR comments. Put the signature last.

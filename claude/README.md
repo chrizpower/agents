@@ -8,7 +8,7 @@ project conventions, user questions, branch names, and pull requests.
 | Source | Intended destination | Purpose |
 | --- | --- | --- |
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | User-level instructions |
-| [settings.json](settings.json) | `~/.claude/settings.json` | Default output style and prompt cache lifetimes |
+| [settings.json](settings.json) | `~/.claude/settings.json` | Commit and PR attribution, default output style, and prompt cache lifetimes |
 | [output-styles/asd-ste100.md](output-styles/asd-ste100.md) | `~/.claude/output-styles/asd-ste100.md` | ASD-STE100 output style |
 
 The root [AGENTS.md](../AGENTS.md) governs maintenance of this repository.
