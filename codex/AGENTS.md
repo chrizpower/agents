@@ -82,6 +82,30 @@ applicable instructions, constraints, required checks, and expected result.
 Include relevant decisions from the conversation and exact source or evidence
 pointers. Do not copy unrelated history or raw outputs.
 
+# Plan documents
+
+When saving a Markdown plan, use
+`~/artifacts/planning/YYYY-MM/YYYY-MM-DD-project-topic.md`. Use the creation
+date for both dates. Create the monthly folder as needed. Use the repository
+name or a short project name and a descriptive topic. Use lowercase words
+and hyphens. If a separate plan would have the same path, add a scope detail
+to its filename. Revise an existing plan at its original path, even in a
+later month.
+
+Save a plan in the working repository only when the user asks. If repository
+instructions require a tracked plan and the user has not specified a location,
+ask where to save it.
+
+To find a plan, search `~/artifacts/planning/INDEX.md` by project or topic
+first. If the index is missing or has no match, search the monthly folders.
+
+For each new plan in the planning folder, add one row at the top of the
+index table. Create the index if needed. Use the columns `Created` (YYYY-MM-DD),
+`Project`, `Plan` (title with a relative link), and `Scope` (one sentence
+describing the work or question). When the title, scope, or path changes,
+update the existing row and keep the creation date. Give the user a clickable
+link to each plan you create or update.
+
 # Branches and pull requests
 
 For branch names and PR titles, use type `feat`, `fix`, `docs`, `refactor`,
