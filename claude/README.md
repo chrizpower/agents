@@ -31,7 +31,30 @@ plain-text question.
 See the official [instruction guide](https://code.claude.com/docs/en/memory)
 and [question tool reference](https://code.claude.com/docs/en/tools-reference#askuserquestion-tool-behavior).
 
-## Enable the ASD-STE100 output style
+## Apply settings
+
+Use the [shared settings command](../README.md#apply-shared-settings) from the
+repository root to merge [settings.json](settings.json) and install the output
+style. The command also merges the Codex settings.
+
+```sh
+./scripts/apply-settings --dry-run
+./scripts/apply-settings
+```
+
+The file selects ASD-STE100 by default and requests a one-hour prompt cache for
+the main conversation and a five-minute cache for other requests, including
+subagents. The cache settings require Claude Code v2.1.242 or later.
+Environment overrides, including
+`FORCE_PROMPT_CACHING_5M`, can take precedence. Provider support still applies.
+One-hour cache writes cost more than five-minute writes on metered usage.
+
+Restart Claude Code after installation. Check the style in `/config`. To verify
+the main conversation's cache lifetime, inspect `usage.cache_creation` in JSON
+output from a request: one-hour writes appear under `ephemeral_1h_input_tokens`.
+See the official [prompt caching guide](https://code.claude.com/docs/en/prompt-caching).
+
+## Manual alternative for the output style only
 
 From this repository's root, install the style for your user:
 
@@ -77,26 +100,3 @@ explanation and a code comment. Check both against the style rules. This is an
 instruction-based style, not a formal ASD-STE100 compliance check.
 
 See the official [output style guide](https://code.claude.com/docs/en/output-styles).
-
-## Apply settings
-
-Use the [shared settings command](../README.md#apply-shared-settings) from the
-repository root to merge [settings.json](settings.json) and install the output
-style. The command also merges the Codex settings.
-
-```sh
-./scripts/apply-settings --dry-run
-./scripts/apply-settings
-```
-
-The file selects ASD-STE100 by default and requests a one-hour prompt cache for
-the main conversation and a five-minute cache for other requests, including
-subagents. The cache settings require Claude Code v2.1.242 or later.
-Environment overrides, including
-`FORCE_PROMPT_CACHING_5M`, can take precedence. Provider support still applies.
-One-hour cache writes cost more than five-minute writes on metered usage.
-
-Restart Claude Code after installation. Check the style in `/config`. To verify
-the main conversation's cache lifetime, inspect `usage.cache_creation` in JSON
-output from a request: one-hour writes appear under `ephemeral_1h_input_tokens`.
-See the official [prompt caching guide](https://code.claude.com/docs/en/prompt-caching).

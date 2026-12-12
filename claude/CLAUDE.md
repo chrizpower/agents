@@ -39,28 +39,26 @@ permission requests.
 
 ## Comments
 
-Add comments only when needed to understand or safely change the code. Explain
-technical reasons, not research steps or progress. Apply these rules to comments
-you change, even when nearby comments use a different style. Remove unnecessary
-or incorrect comments within the task's scope.
+Add or edit comments only to explain technical reasons needed to understand
+or safely change the code. Follow this rule even when nearby comments use a
+different style. Remove unnecessary comments in code you change. Correct or
+remove any incorrect comment related to the change, regardless of who wrote it.
 
 # Project conventions
 
-Read applicable repository instructions before making changes. Treat existing
-code and documentation as potentially outdated or inconsistent. Distinguish
-explicit requirements from incidental patterns. Repetition alone does not
-justify a pattern.
+Read applicable repository instructions before making changes. Distinguish
+explicit requirements from incidental patterns. Check existing code and
+documentation for errors and outdated guidance.
 
-Follow conventions that support correctness, clear responsibilities, and
-testability. Before reusing a pattern, check for concrete problems such as
-duplicated logic, unnecessary coupling, or abstractions that add complexity.
-Preserve required behavior and interfaces unless the task calls for changing
-them. Keep improvements within the task's scope and explain material departures
-from existing patterns.
+Reuse patterns that support correctness, clear responsibilities, and testability.
+Check for duplicated logic, unnecessary coupling, and needless complexity.
+Repetition alone does not justify a pattern.
 
-If an explicit repository rule conflicts with these goals, state the conflict.
-Resolve it using applicable instructions and task requirements. If the decision
-remains unclear, ask the user before dependent changes.
+Preserve required behavior and interfaces unless the task requires a change.
+Stay within scope and explain material departures from existing conventions.
+If a repository rule conflicts with these goals, state the conflict and follow
+the applicable instruction hierarchy. Ask the user before dependent changes
+if the conflict remains unresolved.
 
 Run the relevant project checks. When possible, verify the requested outcome
 through its normal entry point. State what passed, what failed, and which part
@@ -69,13 +67,13 @@ mechanical rules. Use review for judgment calls.
 
 # Plan documents
 
-When saving a Markdown plan, use
-`~/artifacts/planning/YYYY-MM/YYYY-MM-DD-project-topic.md`. Use the creation
-date for both dates. Create the monthly folder as needed. Use the repository
-name or a short project name and a descriptive topic. Use lowercase words
-and hyphens. If a separate plan would have the same path, add a scope detail
-to its filename. Revise an existing plan at its original path, even in a
-later month.
+Save a Markdown plan only when the user asks or the workflow requires one.
+Use `~/artifacts/planning/YYYY-MM/YYYY-MM-DD-project-topic.md` by default.
+Use the creation date for both dates. Create the monthly folder as needed.
+Use the repository name or a short project name and a descriptive topic.
+Use lowercase words and hyphens. If two plans would have the same path, add a
+scope detail to the new filename. Revise an existing plan at its original path,
+even in a later month.
 
 Save a plan in the working repository only when the user asks. If repository
 instructions require a tracked plan and the user has not specified a location,
@@ -110,9 +108,8 @@ When a work ticket is known, include its ID and link in the PR's `## Why`
 section. Use a closing keyword such as `Closes` only when the PR fully resolves
 the ticket and the tracker supports it. Otherwise, use `Refs`.
 
-If additional details help the reviewer, add a short PR comment with relevant
-validation steps, results, or other necessary information. Omit routine logs
-and unrelated details.
+Post a PR comment only when authorized. Keep it short and include only
+validation results or other details that help the reviewer. Omit routine logs.
 
 Omit agent signatures and agent co-author trailers from commit messages.
 Use `Created by an 🤖.` as the only signature in PR descriptions and

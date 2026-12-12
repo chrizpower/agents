@@ -36,7 +36,8 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python
 
 The command merges Claude and Codex settings and installs the Claude output
 style. It uses `CLAUDE_CONFIG_DIR` (default `~/.claude`) and `CODEX_HOME`
-(default `~/.codex`). Use `--claude-dir PATH` and `--codex-home PATH` to select
+(default `~/.codex`). Empty variables use the defaults.
+Use `--claude-dir PATH` and `--codex-home PATH` to select
 other directories. It does not install the instruction files.
 
 Repository values replace matching local values. Nested objects and TOML tables
@@ -56,7 +57,7 @@ Close agents that can write settings before applying changes. Repeated runs make
 no changes when the installed values already match. Restart the agents after
 applying changes. To restore a file, copy its backup over the resolved target.
 
-Run the merge tests with:
+Run the installer and instruction tests with:
 
 ```sh
 uv run --with tomlkit==0.13.3 python -m unittest discover -s tests -v

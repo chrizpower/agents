@@ -20,10 +20,11 @@ class ApplySettingsTests(unittest.TestCase):
         self.claude = self.root / "claude"
         self.codex = self.root / "codex"
 
-    def run_script(self, *args):
+    def run_script(self, *args, **environment):
         return subprocess.run(
             [sys.executable, str(SCRIPT), *args],
-            env={**os.environ, "CLAUDE_CONFIG_DIR": str(self.claude), "CODEX_HOME": str(self.codex)},
+            cwd=self.root,
+            env={**os.environ, "CLAUDE_CONFIG_DIR": str(self.claude), "CODEX_HOME": str(self.codex), **environment},
             text=True, capture_output=True,
         )
 
@@ -41,6 +42,13 @@ class ApplySettingsTests(unittest.TestCase):
         MERGE(target, {"nested": {"shared": True}, "items": [3], "number": True})
         self.assertEqual(target, {"nested": {"local": 7, "shared": True}, "items": [3], "number": True})
         self.assertIs(target["number"], True)
+
+    def test_empty_environment_paths_use_home_defaults(self):
+        result = self.run_script(HOME=str(self.root), CLAUDE_CONFIG_DIR="", CODEX_HOME="")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.root / ".claude/settings.json").is_file())
+        self.assertTrue((self.root / ".claude/output-styles/asd-ste100.md").is_file())
+        self.assertTrue((self.root / ".codex/config.toml").is_file())
 
     def test_dry_run_does_not_create_directories(self):
         result = self.run_script("--dry-run")
