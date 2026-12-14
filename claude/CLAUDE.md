@@ -39,10 +39,22 @@ permission requests.
 
 ## Comments
 
-Add or edit comments only to explain technical reasons needed to understand
-or safely change the code. Follow this rule even when nearby comments use a
-different style. Remove unnecessary comments in code you change. Correct or
-remove any incorrect comment related to the change, regardless of who wrote it.
+Validate each comment before you add or edit it. Apply the same rules
+to existing comments you encounter in code related to the change,
+regardless of who wrote them.
+
+- Tautology: Delete comments that repeat what the code already shows.
+- Stale: Delete comments that are incorrect or no longer relevant.
+- Excuse: If a comment justifies a workaround or conceals an implementation
+  problem, stop and ask the user how to address the problem.
+- Decision record: If a comment documents an important, non-obvious
+  design decision, stop and ask the user how to document the decision.
+
+Keep comments only when they explain technical constraints or reasons
+needed to understand or safely change the code.
+
+When you stop, explain the finding and wait for the user's decision
+before you change the affected code or comment.
 
 # Project conventions
 
